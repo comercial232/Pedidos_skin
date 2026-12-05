@@ -109,4 +109,41 @@ export const usuarioRepo = {
     const r = await supabase.rpc('bek_usuarios');
     return sinError(r as RespuestaSupabase<UsuarioLista[]>) ?? [];
   },
+
+  async guardar(u: {
+    email: string;
+    nombre: string;
+    rol: string;
+    es_admin: boolean;
+    activo: boolean;
+    clave?: string;
+  }): Promise<void> {
+    const r = await supabase.rpc('bek_usuario_guardar', {
+      p_email: u.email,
+      p_nombre: u.nombre,
+      p_rol: u.rol,
+      p_es_admin: u.es_admin,
+      p_activo: u.activo,
+      p_clave: u.clave ?? null,
+    });
+    sinError(r as RespuestaSupabase<null>);
+  },
+
+  async quitar(email: string): Promise<void> {
+    const r = await supabase.rpc('bek_usuario_quitar', { p_email: email });
+    sinError(r as RespuestaSupabase<null>);
+  },
+};
+
+// Pedidos pendientes de confirmar (salen de ventas con pend = true).
+export const pendienteRepo = {
+  async listar(): Promise<Venta[]> {
+    const r = await supabase
+      .from('ventas')
+      .select('ped,marca,fecha,cliente,logi,estado,pend,enviado,atendido')
+      .eq('pend', true)
+      .order('fprio', { ascending: true, nullsFirst: false })
+      .limit(500);
+    return sinError(r as RespuestaSupabase<Venta[]>) ?? [];
+  },
 };

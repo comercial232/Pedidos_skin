@@ -18,6 +18,7 @@ export function Layout({ children }: { children: ReactNode }) {
         {TIPOS_V2.map((t) => (
           <NavLink key={t} to={`/tablero/${t}`}>{NOMBRE_TIPO[t]}</NavLink>
         ))}
+        {(rol === 'deposito' || esAdmin) && <NavLink to="/confirmar">Confirmar pedidos</NavLink>}
         <NavLink to="/nuevo">+ Nuevo caso</NavLink>
         <NavLink to="/ventas">Ventas</NavLink>
         {esAdmin && <NavLink to="/usuarios">Usuarios</NavLink>}

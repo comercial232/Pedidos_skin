@@ -9,6 +9,7 @@ import { CasoDetalle } from './CasoDetalle';
 import { NuevoCaso } from './NuevoCaso';
 import { Ventas } from './Ventas';
 import { Usuarios } from './Usuarios';
+import { Confirmar } from './Confirmar';
 
 function Protegida({ children }: { children: ReactNode }) {
   const { cargando, perfil } = useAuth();
@@ -30,6 +31,7 @@ export function App() {
       <Route path="/" element={<Protegida><Bandeja /></Protegida>} />
       <Route path="/tablero/:tipo" element={<Protegida><Tablero /></Protegida>} />
       <Route path="/caso/:id" element={<Protegida><CasoDetalle /></Protegida>} />
+      <Route path="/confirmar" element={<Protegida><Confirmar /></Protegida>} />
       <Route path="/nuevo" element={<Protegida><NuevoCaso /></Protegida>} />
       <Route path="/ventas" element={<Protegida><Ventas /></Protegida>} />
       <Route path="/usuarios" element={<Protegida><SoloAdmin><Usuarios /></SoloAdmin></Protegida>} />

@@ -23,5 +23,21 @@ export function useUsuarios() {
     void recargar();
   }, [recargar]);
 
-  return { usuarios, cargando, error, recargar };
+  const guardar = useCallback(
+    async (u: Parameters<typeof usuarioRepo.guardar>[0]) => {
+      await usuarioRepo.guardar(u);
+      await recargar();
+    },
+    [recargar],
+  );
+
+  const quitar = useCallback(
+    async (email: string) => {
+      await usuarioRepo.quitar(email);
+      await recargar();
+    },
+    [recargar],
+  );
+
+  return { usuarios, cargando, error, recargar, guardar, quitar };
 }
