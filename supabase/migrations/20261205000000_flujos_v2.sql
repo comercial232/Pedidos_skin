@@ -221,37 +221,38 @@ grant execute on function public.bek_caso_avanzar(uuid, text, text, jsonb) to au
 
 -- ---------------------------------------------------------------------------
 -- 6) Datos de los flujos (fuente: docs-flujos.png). Idempotente.
+-- Tipos con sufijo 2 (oca2, stk2, dev2, fal2, cam2): no chocan con los tipos de la app vieja.
 -- ---------------------------------------------------------------------------
 insert into public.bek_flujo (tipo, paso, etiqueta, rol, siguientes, es_inicio) values
   -- Falta de stock (la crea Depósito)
-  ('stk', 'crea',            'Crea (sin stock)',            'deposito',       '{avisa}',                                   true),
-  ('stk', 'avisa',           'Avisa (3 opciones)',          'atencion',       '{reintegro,envia_otro,espera_stock}',       false),
-  ('stk', 'reintegro',       'Reintegro',                   'administracion', '{cerrado}',                                 false),
-  ('stk', 'envia_otro',      'Envía otro',                  'deposito',       '{cerrado}',                                 false),
-  ('stk', 'espera_stock',    'Espera stock',                'deposito',       '{avisa_seguimiento}',                       false),
-  ('stk', 'avisa_seguimiento','Avisa con link de seguimiento','atencion',     '{cerrado}',                                 false),
+  ('stk2', 'crea',            'Crea (sin stock)',            'deposito',       '{avisa}',                                   true),
+  ('stk2', 'avisa',           'Avisa (3 opciones)',          'atencion',       '{reintegro,envia_otro,espera_stock}',       false),
+  ('stk2', 'reintegro',       'Reintegro',                   'administracion', '{cerrado}',                                 false),
+  ('stk2', 'envia_otro',      'Envía otro',                  'deposito',       '{cerrado}',                                 false),
+  ('stk2', 'espera_stock',    'Espera stock',                'deposito',       '{avisa_seguimiento}',                       false),
+  ('stk2', 'avisa_seguimiento','Avisa con link de seguimiento','atencion',     '{cerrado}',                                 false),
   -- Devolución (la crea Atención)
-  ('dev', 'crea',            'Crea (total o parcial)',      'atencion',       '{retira}',                                  true),
-  ('dev', 'retira',          'Retira en el domicilio',      'deposito',       '{reintegro}',                               false),
-  ('dev', 'reintegro',       'Reintegro con link de Drive', 'administracion', '{cerrado}',                                 false),
+  ('dev2', 'crea',            'Crea (total o parcial)',      'atencion',       '{retira}',                                  true),
+  ('dev2', 'retira',          'Retira en el domicilio',      'deposito',       '{reintegro}',                               false),
+  ('dev2', 'reintegro',       'Reintegro con link de Drive', 'administracion', '{cerrado}',                                 false),
   -- Faltante en el pedido (la crea Atención)
-  ('fal', 'crea',            'Crea (le falta algo)',        'atencion',       '{envia}',                                   true),
-  ('fal', 'envia',           'Envía el producto',           'deposito',       '{cerrado}',                                 false),
+  ('fal2', 'crea',            'Crea (le falta algo)',        'atencion',       '{envia}',                                   true),
+  ('fal2', 'envia',           'Envía el producto',           'deposito',       '{cerrado}',                                 false),
   -- Cambio (la crea Atención)
-  ('cam', 'crea',            'Crea (quiere cambiar)',       'atencion',       '{cambia}',                                  true),
-  ('cam', 'cambia',          'Cambia, lleva y retira',      'deposito',       '{cerrado}',                                 false),
+  ('cam2', 'crea',            'Crea (quiere cambiar)',       'atencion',       '{cambia}',                                  true),
+  ('cam2', 'cambia',          'Cambia, lleva y retira',      'deposito',       '{cerrado}',                                 false),
   -- OCA y envíos normales (salen del Excel; Confirma crea el caso)
-  ('oca', 'confirma',        'Confirma',                    'deposito',       '{avisa}',                                   true),
-  ('oca', 'avisa',           'Avisa',                       'atencion',       '{seguimiento}',                             false),
-  ('oca', 'seguimiento',     'Seguimiento',                 'atencion',       '{reintegro,espera_envio}',                  false),
-  ('oca', 'reintegro',       'Reintegro (link de Drive)',   'administracion', '{cerrado}',                                 false),
-  ('oca', 'espera_envio',    'Espera envío',                'atencion',       '{cerrado}',                                 false),
+  ('oca2', 'confirma',        'Confirma',                    'deposito',       '{avisa}',                                   true),
+  ('oca2', 'avisa',           'Avisa',                       'atencion',       '{seguimiento}',                             false),
+  ('oca2', 'seguimiento',     'Seguimiento',                 'atencion',       '{reintegro,espera_envio}',                  false),
+  ('oca2', 'reintegro',       'Reintegro (link de Drive)',   'administracion', '{cerrado}',                                 false),
+  ('oca2', 'espera_envio',    'Espera envío',                'atencion',       '{cerrado}',                                 false),
   -- Fin común
-  ('stk', 'cerrado', 'Cerrado', null, '{}', false),
-  ('dev', 'cerrado', 'Cerrado', null, '{}', false),
-  ('fal', 'cerrado', 'Cerrado', null, '{}', false),
-  ('cam', 'cerrado', 'Cerrado', null, '{}', false),
-  ('oca', 'cerrado', 'Cerrado', null, '{}', false)
+  ('stk2', 'cerrado', 'Cerrado', null, '{}', false),
+  ('dev2', 'cerrado', 'Cerrado', null, '{}', false),
+  ('fal2', 'cerrado', 'Cerrado', null, '{}', false),
+  ('cam2', 'cerrado', 'Cerrado', null, '{}', false),
+  ('oca2', 'cerrado', 'Cerrado', null, '{}', false)
 on conflict (tipo, paso) do update
   set etiqueta   = excluded.etiqueta,
       rol        = excluded.rol,

@@ -2,6 +2,11 @@
 // la validación real la hacen las funciones SQL bek_caso_crear / bek_caso_avanzar.
 import type { Caso, PasoFlujo, Perfil, RolApp } from './types';
 
+// Tipos de casos v2. El sufijo "2" los separa de los tipos de la app vieja
+// (oca, dev, fal, cam, stk) que comparten la tabla registros. Cambiar solo acá y en la migración.
+export const TIPOS_V2 = ['oca2', 'stk2', 'dev2', 'fal2', 'cam2'] as const;
+export type TipoV2 = (typeof TIPOS_V2)[number];
+
 export const NOMBRE_ROL: Record<RolApp, string> = {
   deposito: 'Depósito',
   atencion: 'Atención',
@@ -9,12 +14,12 @@ export const NOMBRE_ROL: Record<RolApp, string> = {
   admin: 'Admin',
 };
 
-export const NOMBRE_TIPO: Record<string, string> = {
-  oca: 'OCA y envíos',
-  stk: 'Falta de stock',
-  dev: 'Devolución',
-  fal: 'Faltante en el pedido',
-  cam: 'Cambio',
+export const NOMBRE_TIPO: Record<TipoV2, string> = {
+  oca2: 'OCA y envíos',
+  stk2: 'Falta de stock',
+  dev2: 'Devolución',
+  fal2: 'Faltante en el pedido',
+  cam2: 'Cambio',
 };
 
 export const PASO_FIN = 'cerrado';
