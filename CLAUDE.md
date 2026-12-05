@@ -50,7 +50,7 @@ Antes de usar la firma exacta de una función existente, verificarla en Supabase
 
 E-commerce y Comercial **no tienen rol propio**: entran con usuario admin.
 
-## Flujos (fuente: captura de la jefa)
+## Flujos (fuente: `docs-flujos.png`)
 
 El paso en el que está un caso lo **hace** el rol de ese paso, y al hacerlo lo pasa a uno de los siguientes. «Cerrado» es el final. Los grises son fin o grupo de espera.
 
